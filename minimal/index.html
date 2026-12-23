@@ -8,7 +8,7 @@
   <meta name="description" content="Omkar Karekar is a ServiceNow consultant and front-end developer in Pune, India." />
   <!-- Design option for review: keep it out of search results until it is chosen. -->
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#ededf0" />
+  <meta name="theme-color" content="#eceff0" />
   <link rel="icon" type="image/png" href="../img/my bitmoji.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
 </head>
 
 <body id="top">
-  <a class="skip-link" href="#about">Skip to content</a>
+  <a class="skip-link" href="#workflow">Skip to content</a>
   <!-- 3D layer: world.js draws every data-set element here -->
   <div id="world" class="world" aria-hidden="true"></div>
 
@@ -25,6 +25,7 @@
     <a class="nav-name" href="#top">Omkar.dev</a>
     <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu" aria-label="Main">
+      <a href="#workflow">Workflow</a>
       <a href="#about">About</a>
       <a href="#skill">Skills</a>
       <a href="#experience">Experience</a>
@@ -44,6 +45,35 @@
         <a class="button button-line" href="mailto:omkarkarekar62@gmail.com">Contact me</a>
       </div>
       <div class="set" data-set="hero"></div>
+    </section>
+
+    <!-- 3D request workflow, rolled along by scrolling: workflow.js -->
+    <section id="workflow" class="workflow">
+      <div class="workflow-view">
+        <div class="text">
+          <h2>From request to resolved</h2>
+          <ol class="steps">
+            <li class="is-current">
+              <h3>Request</h3>
+              <p>A user orders from the ServiceNow catalog.</p>
+            </li>
+            <li>
+              <h3>Approval</h3>
+              <p>The right person gets it and says yes.</p>
+            </li>
+            <li>
+              <h3>Automation</h3>
+              <p>Flow Designer takes care of the routine work.</p>
+            </li>
+            <li>
+              <h3>Resolved</h3>
+              <p>The request closes and the user has what they need.</p>
+            </li>
+          </ol>
+          <button id="send-request" class="button button-solid" type="button">Send a request</button>
+        </div>
+        <div class="set" data-set="workflow"></div>
+      </div>
     </section>
 
     <section id="about" class="split">

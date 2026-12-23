@@ -3,13 +3,14 @@ import * as THREE from "../vendor/three.min.js";
 
 const matte = (color, roughness = 0.62) => new THREE.MeshStandardMaterial({ color, roughness });
 
-// One accent on a grey scale. Only the character has colours of his own.
+// ServiceNow's deep teal and green on a grey scale. Only the character has
+// colours of his own.
 export const paint = {
   white: matte(0xfafafa),
-  light: matte(0xd9d9de),
-  mid: matte(0x9c9ca6),
-  ink: matte(0x26262b, 0.45),
-  accent: matte(0xffb703, 0.5),
+  light: matte(0xd6dcde),
+  mid: matte(0x93a3a9),
+  ink: matte(0x0b3547, 0.45),
+  accent: matte(0x62d84e, 0.5),
   steel: new THREE.MeshStandardMaterial({ color: 0xcfcfd6, metalness: 0.9, roughness: 0.28 }),
   glass: new THREE.MeshStandardMaterial({ color: 0x15151a, metalness: 0.4, roughness: 0.08 }),
 };
@@ -56,4 +57,8 @@ export function slab(shape, depth, material, bevel = 0.03) {
 
 export function outline(points) {
   return new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
+}
+
+export function plinth(radius, height = 0.22) {
+  return turned([[0, -height], [radius - 0.05, -height], [radius, -height + 0.05], [radius, -0.05], [radius - 0.05, 0], [0, 0]], paint.light);
 }

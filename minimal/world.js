@@ -68,6 +68,7 @@ export function createWorld(layer) {
     const top = scrollY - margin;
     canvas.style.transform = `translateY(${top}px)`;
     for (const set of sets) {
+      if (set.sticky) measure(set);
       const y = set.y - top;
       set.outer.visible = y > -set.reach && y < height + set.reach;
       set.outer.position.set((set.x - width / 2) / UNIT, (height / 2 - y) / UNIT, 0);
@@ -75,13 +76,14 @@ export function createWorld(layer) {
     renderer.render(scene, camera);
   }
 
+  // A sticky set moves within the page, so its place is read on every frame.
   // size is the width and height, in units, that must fit in the element.
-  function addSet(anchor, size, tilt = 0.2) {
+  function addSet(anchor, size, tilt = 0.2, { sticky = false } = {}) {
     const content = group();
     const outer = group(content);
     content.rotation.x = tilt;
     scene.add(outer);
-    const set = { anchor, size, outer, content, items: [] };
+    const set = { anchor, size, outer, content, sticky, items: [] };
     sets.push(set);
     measure(set);
     return set;

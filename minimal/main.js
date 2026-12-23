@@ -23,6 +23,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const buttons = [...document.querySelectorAll("[data-skill]")];
+const steps = [...document.querySelectorAll(".steps li")];
 let scenes = null;
 
 function showSkill(id) {
@@ -53,7 +54,9 @@ try {
     layer: document.getElementById("world"),
     skills: buttons.map(({ dataset }) => ({ id: dataset.skill, logo: dataset.logo, wide: "wide" in dataset })),
     onSkill: showSkill,
+    onStep: (current) => steps.forEach((step, i) => step.classList.toggle("is-current", i === Math.max(current, 0))),
   });
+  document.getElementById("send-request").addEventListener("click", scenes.sendRequest);
 } catch (error) {
   // Without WebGL the empty 3D spaces are removed and the text layout stays.
   console.warn("3D layer unavailable:", error);

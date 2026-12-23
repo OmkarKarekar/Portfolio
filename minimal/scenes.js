@@ -2,14 +2,16 @@
 import { gsap, ScrollTrigger } from "../vendor/gsap.min.js";
 import { createCharacter, STANDING_HEIGHT } from "./character.js";
 import * as items from "./items.js";
-import { add, group } from "./shapes.js";
+import { add, group, paint, plinth } from "./shapes.js";
+import { createWorkflow, STEPS } from "./workflow.js";
 import { createWorld } from "./world.js";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function createScenes({ layer, skills, onSkill }) {
+export function createScenes({ layer, skills, onSkill, onStep }) {
   const world = createWorld(layer);
   const characters = [];
+  const onRender = [];
   const anchor = (name) => document.querySelector(`[data-set="${name}"]`);
 
   // Each item sits in a holder. Entrances and hops move the holder, idle
@@ -27,10 +29,10 @@ export function createScenes({ layer, skills, onSkill }) {
     return holder;
   }
 
-  function enter(set, { from = {}, stagger = 0.06, ease = "back.out(1.8)", duration = 0.8, start = "top 80%" } = {}) {
+  function enter(set, { from = {}, stagger = 0.06, ease = "back.out(1.8)", duration = 0.8, start = "top 80%", trigger = set.anchor } = {}) {
     if (calm) return;
     const timeline = gsap.timeline({
-      scrollTrigger: { trigger: set.anchor, start, once: true },
+      scrollTrigger: { trigger, start, once: true },
     });
     set.items.forEach((holder, i) => {
       const s = holder.userData.scale;
@@ -100,7 +102,7 @@ export function createScenes({ layer, skills, onSkill }) {
   {
     const set = world.addSet(anchor("hero"), [7.2, 5.7], 0.2);
     const y = -2.25;
-    const base = items.plinth(2.55);
+    const base = plinth(2.55);
     add(set.content, base, [0, y, 0.5]);
     add(set.content, items.desk(), [0, y, 0]);
     const omkar = addCharacter(set, [0, y + 0.95, 0], [0, 0, 0]);
@@ -144,6 +146,86 @@ export function createScenes({ layer, skills, onSkill }) {
     }
   }
 
+  // Workflow: scrolling rolls a request through the run, and the button sends more
+  let sendRequest;
+  {
+    const section = document.getElementById("workflow");
+    const set = world.addSet(anchor("workflow"), [7.7, 6.2], 0.3, { sticky: true });
+    const y = -2.35;
+    const { run, gates, createRequest } = createWorkflow();
+    add(set.content, run, [-0.85, y, 0], [0, 0.35, 0]);
+    add(set.content, plinth(0.95), [3.0, y, 0.5]);
+    const omkar = addCharacter(set, [3.0, y + STANDING_HEIGHT, 0.5], [0, -0.45, 0]);
+    pose(omkar, { right: [[-0.35, 0, -0.95], [-0.5, 0, -0.3]] });
+
+    const labels = gates.map((gate, i) => {
+      const label = document.createElement("span");
+      label.className = "gate";
+      label.textContent = section.querySelectorAll("h3")[i].textContent;
+      layer.append(label);
+      return { gate, label };
+    });
+    onRender.push(() => {
+      for (const { gate, label } of labels) {
+        label.hidden = !set.outer.visible;
+        if (label.hidden) continue;
+        const [x, top] = world.screenPosition(gate);
+        label.style.transform = `translate(${x}px, ${top + scrollY - 66 * set.scale}px) translate(-50%, -100%)`;
+      }
+    });
+
+    const lit = gates.map(() => false);
+    const light = (i, on) => {
+      if (lit[i] === on) return;
+      lit[i] = on;
+      labels[i].label.classList.toggle("is-lit", on);
+      const { r, g, b } = on ? paint.accent.color : paint.white.color;
+      gsap.to(gates[i].material.color, { r, g, b, duration: calm ? 0 : 0.35 });
+      if (on && !calm) gsap.fromTo(gates[i].scale, { x: 1.25, y: 1.25, z: 1.25 }, { x: 1, y: 1, z: 1, duration: 0.8, ease: "elastic.out(1, 0.4)" });
+    };
+
+    const main = createRequest();
+    characters.at(-1).watch = main.object;
+    const show = (t) => {
+      main.moveTo(t);
+      STEPS.forEach((step, i) => light(i, t >= step));
+      onStep(STEPS.findLastIndex((step) => t >= step));
+    };
+    show(calm ? 1 : 0);
+
+    if (!calm) {
+      enter(set, { trigger: section, start: "top 60%" });
+      gsap.from(run.scale, { x: 0, y: 0, z: 0, duration: 1, ease: "back.out(1.3)", scrollTrigger: { trigger: section, start: "top 60%", once: true } });
+      const progress = { t: 0 };
+      gsap.to(progress, {
+        t: 1,
+        ease: "none",
+        onUpdate: () => show(progress.t),
+        scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 0.8, onLeave: () => wave(omkar) },
+      });
+      gsap.to(run.rotation, {
+        y: "-=0.35",
+        ease: "none",
+        scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1.2 },
+      });
+    }
+
+    sendRequest = () => {
+      const { object, moveTo } = createRequest();
+      const progress = { t: 0 };
+      const timeline = gsap.timeline({ onComplete: () => run.remove(object) });
+      if (calm) {
+        for (const t of [...STEPS, 1]) timeline.call(() => moveTo(t), null, "+=0.6");
+        timeline.to({}, { duration: 0.6 });
+        return;
+      }
+      timeline
+        .from(object.scale, { x: 0, y: 0, z: 0, duration: 0.3, ease: "back.out(2)" })
+        .to(progress, { t: 1, duration: 4.2, ease: "sine.in", onUpdate: () => moveTo(progress.t) })
+        .to(object.scale, { x: 0, y: 0, z: 0, duration: 0.3, ease: "back.in(2)" }, "+=0.5");
+    };
+  }
+
   // About: a photo print and the camera
   {
     const set = world.addSet(anchor("about"), [4.7, 4.6], 0);
@@ -157,7 +239,7 @@ export function createScenes({ layer, skills, onSkill }) {
   {
     const set = world.addSet(anchor("skills"), [6, 4.5], 0.16);
     const y = -1.75;
-    add(set.content, items.plinth(2.85), [0, y, -0.1]);
+    add(set.content, plinth(2.85), [0, y, -0.1]);
     const omkar = addCharacter(set, [-1.72, y + STANDING_HEIGHT * 0.98, 0.25], [0, 0.3, 0], 0.98);
     pose(omkar, { left: [[-0.5, 0, 1.15], [-0.3, 0, 0.25]], right: [[0, 0, -0.16], [-0.25, 0, 0]] });
     const rows = [4, 3, 2];
@@ -247,7 +329,7 @@ export function createScenes({ layer, skills, onSkill }) {
   {
     const set = world.addSet(anchor("contact"), [5.4, 4.3], 0.14);
     const y = -1.75;
-    add(set.content, items.plinth(1.5), [0, y, 0]);
+    add(set.content, plinth(1.5), [0, y, 0]);
     const omkar = addCharacter(set, [0, y + STANDING_HEIGHT, 0], [0, -0.12, 0]);
     pose(omkar, { left: [[-0.55, 0, 0.35], [-1.25, 0, -0.2]] });
     place(set, items.envelope(), [1.72, 0.05, 0.5], [0.05, -0.4, -0.1], { scale: 0.85, float: 0.14, play: (h) => spin(h, "y") });
@@ -263,7 +345,7 @@ export function createScenes({ layer, skills, onSkill }) {
     if (!calm) ScrollTrigger.create({ trigger: set.anchor, start: "top 45%", onEnter: () => wave(omkar), onEnterBack: () => wave(omkar) });
   }
 
-  // Characters look at the pointer; items hop when clicked
+  // Characters look at the pointer, or at what they watch; items hop when clicked
   const pointer = { x: innerWidth / 2, y: innerHeight * 0.6, moved: false };
   addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
@@ -283,15 +365,18 @@ export function createScenes({ layer, skills, onSkill }) {
       hovered = world.pick(pointer.x, pointer.y);
       document.documentElement.classList.toggle("on-item", Boolean(hovered));
     }
-    characters.forEach(({ person }, i) => {
+    characters.forEach(({ person, watch }, i) => {
       if (!calm) {
         const [x, y] = world.screenPosition(person.head);
-        gaze[i].x += ((pointer.x - x) / 900 - gaze[i].x) * 0.1;
-        gaze[i].y += ((pointer.y - y) / 1100 - gaze[i].y) * 0.1;
+        const [toX, toY] = watch ? world.screenPosition(watch) : [pointer.x, pointer.y];
+        const reach = watch ? 450 : 900;
+        gaze[i].x += ((toX - x) / reach - gaze[i].x) * 0.1;
+        gaze[i].y += ((toY - y) / reach - gaze[i].y) * 0.1;
       }
       person.look(gaze[i].x, gaze[i].y);
     });
     world.render();
+    for (const update of onRender) update();
   });
 
   document.fonts.ready.then(() => {
@@ -299,5 +384,5 @@ export function createScenes({ layer, skills, onSkill }) {
     ScrollTrigger.refresh();
   });
 
-  return { hopSkill: (id) => hop(blocks.get(id)) };
+  return { hopSkill: (id) => hop(blocks.get(id)), sendRequest };
 }

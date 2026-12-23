@@ -8,7 +8,7 @@ const STUBBLE = matte(0xb07f62, 0.8);
 const HAIR = matte(0x1c1513, 0.5);
 const SHIRT = matte(0xd3bd9f, 0.8);
 const SHIRT_TRIM = matte(0xc2aa8a, 0.8);
-const TROUSERS = matte(0x2b2b32, 0.8);
+const TROUSERS = matte(0x0f3344, 0.8);
 const EYE = matte(0x17100e, 0.12);
 const WHITE = matte(0xffffff, 0.4);
 

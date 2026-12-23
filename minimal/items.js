@@ -82,7 +82,7 @@ export function lamp() {
 export function popcorn() {
   const stripes = canvasTexture(512, 64, (context) => {
     for (let i = 0; i < 16; i++) {
-      context.fillStyle = i % 2 ? "#fafafa" : "#ffb703";
+      context.fillStyle = i % 2 ? "#fafafa" : "#62d84e";
       context.fillRect(i * 32, 0, 32, 64);
     }
   });
@@ -322,10 +322,6 @@ export function desk() {
   add(item, tube(0.06, 0.06, 0.7, steel), [0, 0.36, 0]);
   add(item, tube(0.3, 0.34, 0.05, ink), [0, 0.03, 0]);
   return item;
-}
-
-export function plinth(radius, height = 0.22) {
-  return turned([[0, -height], [radius - 0.05, -height], [radius, -height + 0.05], [radius, -0.05], [radius - 0.05, 0], [0, 0]], light);
 }
 
 async function logoTexture(url, width, height) {

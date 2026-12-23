@@ -2,274 +2,175 @@
 <html lang="en">
 
 <head>
-  <title>Omkar Karekar</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="output.css" />
+  <title>Omkar Karekar</title>
+  <meta name="description" content="Omkar Karekar is a ServiceNow consultant and front-end developer in Pune, India." />
+  <meta name="theme-color" content="#1a24c9" />
+  <link rel="icon" type="image/png" href="img/my bitmoji.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="icon" type="image/png" href="img/my bitmoji.png">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Righteous&display=swap"
-    rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-  <!-- <title>Document</title> -->
+    href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="output.css" />
 </head>
 
-<body id="index" class="bg-gradient-to-b from-black to-slate-950 relative">
+<body id="index">
+  <a class="skip-link" href="#about">Skip to content</a>
 
-  <!-- <div id="background"></div> -->
-  <div class="blue fixed h-60 w-60 bg-blue-700 -translate-x-20 translate-y-[10vh] rounded-full blur-[150px]"></div>
-
-  <!-- Blur dots -->
-  <div class="orange fixed h-60 w-60 bg-orange-700 top-[80vh] -right-16 rounded-full blur-[150px]"></div>
-
-  <!-- scroll to top button -->
-  <div id="back-to-top" class="hidden z-50 fixed bottom-8 right-8 backdrop-blur-3xl border p-2 rounded-md text-white"><a href="#index"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75 12 3m0 0 3.75 3.75M12 3v18" />
-  </svg></a>
-  </div>
-
-  <!-- Background Img -->
-  <div class="object-fit bg-[url('/img/LooperGroup2.png')] bg-no-repeat text-white">
-
-    <!-- Navbar -->
-    <nav id="navigation-menu"
-      class="navigation p-3 w-full fixed flex justify-between items-center z-30 backdrop-blur-md">
-      <a href="#index" class="flex justify-evenly items-center gap-3">
-        <span class="logo text-4xl font-semibold pl-3 rounded-full">Omkar.dev</span>
-      </a>
-
-      <div id="nav-menu" class="hidden md:flex gap-6 pr-2">
-        <a href="#about" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">About</a>
-        <a href="#experience" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Experience</a>
-        <a href="#project" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Projects</a>
-        <a href="#blog" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Blog</a>
-        <a href="mailto:omkarkarekar62@gmail.com" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Contact</a>
-      </div>
-      <button class="menu-button p-1 border-2 rounded-lg md:hidden" onclick="handleMenu()">
-        <i class="w-6 fa-solid fa-bars"></i>
-      </button>
-
-      <div id="nav-dialog" class="hidden md:hidden fixed inset-x-0 inset-y-500 top-0 p-3 backdrop-blur-md">
-        <div class="nav-bar flex justify-between">
-          <a href="#index" class="flex justify-evenly items-center gap-3">
-            <span class="logo text-4xl font-semibold pl-3">Omkar.dev</span>
-          </a>
-          <button class="px-1 border-2 rounded-lg" onclick="handleMenu()">
-            <i class="w-6 h-5 fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <div class="mt-6 flex flex-col">
-          <a href="#about" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">About</a>
-          <a href="#experience" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Experience</a>
-          <a href="#project" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Projects</a>
-          <a href="#blog" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Blog</a>
-          <a href="mailto:omkarkarekar62@gmail.com" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Contact</a>
-        </div>
-      </div>
+  <header class="nav">
+    <a class="nav-name" href="#index">Omkar.dev</a>
+    <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skill">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#project">Projects</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
     </nav>
-    
-    <!-- Main Section -->
-    <main>
-      <!-- Hero Section -->
-      <div id="hero" class="hero min-h-screen z-20 ">
-        <div id="hero-container"
-          class="pt-20 max-w-4xl mx-auto px-6 text-center md:pt-28 flex flex-col items-center gap-6">
-          <div>
-            <img src="/img/Profile.jpeg" alt="" class="h-64 rounded-full object-contain">
-          </div>
-          <div class="flex flex-col gap-2">
-            <p id="namePlate" class="font-black text-7xl animate-bounce mt-5 z-10">Omkar Karekar!</p>
-            <p class="text-xl font-semibold flex justify-center items-center">I do Code & <span
-                class="!text-transparent !font-semibold  !bg-clip-text !bg-gradient-to-r from-purple-500 to-orange-400 ml-1">Chill</span><img
-                src="/img/popcorn.gif" loading="lazy" class="object-contain h-8" alt=""></p>
-            <span class="md:text-md text-gray-300 max-w-[600px]">"Crafting Engaging Digital Experiences: Elevate Your
-              Online Presence with a Servicenow Developer and React Web Development Expert"</span>
-          </div>
-          <div class="flex justify-center flex-wrap md:flex-row gap-5">
-            <a class="w-[-webkit-fill-available] flex justify-center items-center text-black bg-white md:w-60 px-10 py-2 border-2 font-semibold rounded-3xl hover:bg-transparent hover:text-white"
-              href="documents/Omkar Karekar Resume.pdf"><button type="button" download class="flex">Download CV <svg
-                  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 28 28" stroke-width="1.5"
-                  stroke="currentColor" class="ml-2 size-6">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                </svg>
-              </button>
-            </a>
-            <a class="w-[-webkit-fill-available] md:w-56 px-10 py-2 border-2 font-semibold border-white rounded-3xl hover:bg-white hover:text-black"
-              href="mailto:omkarkarekar62@gmail.com"><button type="button" class="">Contact
-                Me <i class="fa-regular fa-envelope ml-1"></i></button></a>
-          </div>
-        </div>
-      </div>
-    </main>
+  </header>
 
-    <!-- Skills -->
-    <div id="skill" class="Tech min-h-[60vh] md:min-h-[70vh]">
-      <div id="hero-container"
-        class="p-10 max-w-4xl mx-auto text-center md:pt-10 md:pb-30 flex flex-col justify-center items-center gap-6">
-        <div class="flex flex-col gap-2 justify-center items-center">
-          <p id="" class="font-semibold text-6xl">SKILLS</p>
-          <p
-            class="tracking-[0.5em] font-light flex justify-center items-center text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-orange-500">
-            EXPLORE NOW</p>
-          <div class="skills h-9 mt-8 flex flex-wrap justify-center max-w-[500px] gap-6">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/javascript-js.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/file-type-reactjs.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/tailwind.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/python.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/file-type-angular.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/bootstrap.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/file-type-html.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/file-type-css.svg" alt="">
-            <img class="h-16 w-16 md:h-20 p-4 md:w-20 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/git.svg" alt="">
-            <img class="h-14 md:h-16 p-4 w-40 border rounded-xl border-gray-700 hover:animate-bounce"
-              src="/img/ServiceNow-logo-white-1.svg" alt="">
-          </div>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Omkar Karekar</h1>
+        <p class="lead">ServiceNow consultant and <span class="whitespace-nowrap">front-end</span> developer in Pune. I turn business requests into workflows
+          that run themselves.</p>
+        <div class="actions">
+          <a class="button button-solid" href="documents/Omkar%20Karekar%20Resume.pdf" download>Download CV</a>
+          <a class="button button-line" href="mailto:omkarkarekar62@gmail.com">Contact me</a>
         </div>
       </div>
 
-    </div>
-
-    <!-- About Me -->
-    <div id="about" class="about min-h-[80vh] md:min-h-[70vh]">
-      <div id="hero" class="hero z-20 ">
-        <div id="hero-container" class="p-10 max-w-4xl mx-auto text-center md:pt-12 flex flex-col items-center gap-6">
-          <div class="flex flex-col gap-2">
-            <p id="" class="font-semibold text-6xl mt-5">ABOUT ME</p>
-            <p
-              class="tracking-[0.5em] font-light flex justify-center items-center text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-orange-500">
-              EXPLORE NOW</p>
-            <p class="pt-5 text-gray-300 max-w-[950px]">
-              As a ServiceNow Consultant with a strong background in JavaScript and ITSM tools, I excel in creating
-              efficient, user-centric solutions. I have extensive experience with front-end technologies like React and
-              Angular, and design frameworks such as Bootstrap and Tailwind CSS. My UI/UX design skills in Figma
-              complement my technical expertise, allowing me to deliver seamless user experiences. <br><br>Passionate
-              about innovation, I thrive on translating business needs into practical solutions, enhancing both
-              functionality and user satisfaction. I am dedicated to continuous learning and collaborative development,
-              always aiming to push the boundaries of technology.
-            </p>
-          </div>
+      <!-- 3D marble run: scenes/marble-run.js -->
+      <div id="run" class="run">
+        <div id="run-stage" class="run-stage">
+          <span class="gate" data-gate="request">Request</span>
+          <span class="gate" data-gate="approval">Approval</span>
+          <span class="gate" data-gate="automation">Automation</span>
+          <span class="gate" data-gate="resolved">Resolved</span>
+        </div>
+        <div class="run-controls">
+          <button id="send-request" class="button button-accent" type="button">Send a request</button>
+          <p><span id="run-status">Watch it get resolved</span><span class="run-hint">Drag to turn</span></p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Experience -->
-    <div id="experience" class="Experience min-h-screen">
-      <div id="hero" class="hero z-20">
-        <div id="hero-container" class="p-10 max-w-4xl mx-auto text-center md:pt-10 flex flex-col items-center gap-6">
-          <div class="flex flex-col gap-2">
-            <p id="" class="font-semibold text-6xl mt-5">EXPERIENCE</p>
-            <p
-              class="tracking-[0.5em] font-light flex justify-center items-center text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-orange-500">
-              EXPLORE NOW</p>
-          </div>
-          <div class="company-date-info flex justify-between w-[-webkit-fill-available]  pt-5 flex-wrap">
-            <div class="company-info flex items-center gap-2">
-              <i class="fa-regular fa-building"></i>
-              <span><span class="text-xl font-semibold text-red-700">Info</span><span
-                  class="text-xl font-semibold text-blue-800">center</span> / ServiceNow Consultant</span>
-            </div>
-            <div class="date">
-              <span>NOV 2022 - Present, Pune, India</span>
-            </div>
-          </div>
-          <p class="text-left">
-            I am a ServiceNow Consultant at Vadini Infocenter Private Limited, where I build and configure ServiceNow
-            solutions for IT Service Management (ITSM). I work with stakeholders to gather requirements and turn them
-            into working solutions on the platform.
+    <section id="about" class="about">
+      <div class="portrait" data-tilt>
+        <div class="tilt">
+          <img src="img/Profile.jpeg" width="800" height="800" alt="Omkar Karekar" />
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>About me</h2>
+        <p class="lead">As a ServiceNow Consultant with a strong background in JavaScript and ITSM tools, I excel in
+          creating efficient, user-centric solutions.</p>
+        <p>I have extensive experience with front-end technologies like React and Angular, and design frameworks such as
+          Bootstrap and Tailwind CSS. My UI/UX design skills in Figma complement my technical expertise, allowing me to
+          deliver seamless user experiences.</p>
+        <p>Passionate about innovation, I thrive on translating business needs into practical solutions, enhancing both
+          functionality and user satisfaction. I am dedicated to continuous learning and collaborative development.</p>
+      </div>
+    </section>
+
+    <!-- Each button is also a key on the 3D keyboard: scenes/keyboard.js -->
+    <section id="skill" class="skills">
+      <div class="skills-text">
+        <h2>Skills</h2>
+        <div class="skill-detail" aria-live="polite">
+          <h3 id="skill-name">ServiceNow</h3>
+          <p id="skill-text">Catalog items, UI policies, UI actions, Flow Designer and transform maps for ITSM.</p>
+        </div>
+        <div class="skill-list">
+          <button type="button" aria-pressed="false" data-skill="javascript" data-logo="img/javascript-js.svg"
+            data-text="Client-side and server-side scripts on ServiceNow, and the base of my front-end work.">JavaScript</button>
+          <button type="button" aria-pressed="false" data-skill="react" data-logo="img/file-type-reactjs.svg"
+            data-text="Web front ends built from reusable components.">React</button>
+          <button type="button" aria-pressed="false" data-skill="angular" data-logo="img/file-type-angular.svg"
+            data-text="Front-end work, including AngularJS on ServiceNow.">Angular</button>
+          <button type="button" aria-pressed="false" data-skill="html" data-logo="img/file-type-html.svg"
+            data-text="Clean, accessible structure for portals and websites.">HTML</button>
+          <button type="button" aria-pressed="false" data-skill="css" data-logo="img/file-type-css.svg"
+            data-text="Responsive layouts and interface details, from Figma design to browser.">CSS</button>
+          <button type="button" aria-pressed="false" data-skill="tailwind" data-logo="img/tailwind.svg"
+            data-text="Fast, consistent styling for custom interfaces.">Tailwind CSS</button>
+          <button type="button" aria-pressed="false" data-skill="bootstrap" data-logo="img/bootstrap.svg"
+            data-text="Responsive pages for ServiceNow and for freelance clients.">Bootstrap</button>
+          <button type="button" aria-pressed="false" data-skill="python" data-logo="img/python.svg"
+            data-text="A second language next to JavaScript.">Python</button>
+          <button type="button" aria-pressed="false" data-skill="git" data-logo="img/git.svg"
+            data-text="Version control when working with clients and teammates.">Git</button>
+          <button type="button" aria-pressed="true" data-skill="servicenow" data-logo="img/ServiceNow-logo-white-1.svg"
+            data-wide
+            data-text="Catalog items, UI policies, UI actions, Flow Designer and transform maps for ITSM.">ServiceNow</button>
+        </div>
+      </div>
+      <div id="keyboard-stage" class="keyboard-stage"></div>
+    </section>
+
+    <section id="experience" class="experience">
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="job-summary">
+          <h3>ServiceNow Consultant</h3>
+          <p class="job-company">Vadini Infocenter Private Limited</p>
+          <p class="job-dates">Nov 2022 to present, Pune, India</p>
+          <p>I build and configure ServiceNow solutions for IT Service Management (ITSM). I work with stakeholders to
+            gather requirements and turn them into working solutions on the platform.</p>
+          <p class="job-tools">ServiceNow, ITSM, JavaScript, AngularJS, client and server scripts, Bootstrap, HTML, CSS
           </p>
-          <ul class="text-left flex flex-col gap-2">
-            <li class="flex gap-2"><span class="text-blue-500">&bull;</span><span>Build and customize catalog items, UI policies and UI actions that simplify everyday processes for users.</span></li>
-            <li class="flex gap-2"><span class="text-blue-500">&bull;</span><span>Configure Incident, Problem and Change Management to match organizational requirements and best practices.</span></li>
-            <li class="flex gap-2"><span class="text-blue-500">&bull;</span><span>Automate business processes with Workflow and Flow Designer.</span></li>
-            <li class="flex gap-2"><span class="text-blue-500">&bull;</span><span>Map and transform data between ServiceNow instances and external systems with transform maps.</span></li>
-            <li class="flex gap-2"><span class="text-blue-500">&bull;</span><span>Migrate applications and update sets between ServiceNow instances.</span></li>
-            <li class="flex gap-2"><span class="text-blue-500">&bull;</span><span>Write design specifications, user guides and release notes, and deliver in Agile Scrum teams.</span></li>
-          </ul>
-
-
-          <div class="flex flex-wrap gap-x-4 gap-y-2">
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-blue-500 fa-regular fa-snowflake"></i> ServiceNow Tool</button>
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-green-500 fa-solid fa-arrows-spin"></i> ITSM</button>
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-yellow-500 fa-brands fa-js"></i> JavaScript</button>
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-red-500 fa-brands fa-angular"></i> Angular Js</button>
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-green-500 fa-solid fa-code"></i> Client / Server side script</button>
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-purple-500 fa-brands fa-bootstrap"></i> BootStrap</button>
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-orange-500 fa-brands fa-html5"></i> HTML</button>
-            <button class="tech py-2 px-6 border border-gray-800 rounded-full"><i
-                class="mr-1 text-blue-500 fa-brands fa-css3-alt"></i> CSS</button>
-          </div>
         </div>
+        <ul class="job-work">
+          <li><strong>Service catalog</strong>Build and customize catalog items, UI policies and UI actions that
+            simplify everyday processes for users.</li>
+          <li><strong>ITSM modules</strong>Configure Incident, Problem and Change Management to match organizational
+            requirements and best practices.</li>
+          <li><strong>Automation</strong>Automate business processes with Workflow and Flow Designer.</li>
+          <li><strong>Data</strong>Map and transform data between ServiceNow instances and external systems with
+            transform maps.</li>
+          <li><strong>Migration</strong>Migrate applications and update sets between ServiceNow instances.</li>
+          <li><strong>Delivery</strong>Write design specifications, user guides and release notes, and deliver in Agile
+            Scrum teams.</li>
+        </ul>
       </div>
-    </div>
+    </section>
 
-    <!-- Projects -->
-    <div id="project" class="about min-h-[50vh]">
-      <div id="hero" class="hero z-20 ">
-        <div id="hero-container" class="p-10 max-w-4xl mx-auto text-center md:pt-12 flex flex-col items-center gap-6">
-          <div class="flex flex-col gap-2">
-            <p id="" class="font-semibold text-6xl mt-5">PROJECTS</p>
-            <p
-              class="tracking-[0.5em] font-light flex justify-center items-center text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-orange-500">
-              EXPLORE NOW</p>
-            <p class="pt-5 text-gray-300 max-w-[950px]">Coming Soon...</p>
-          </div>
+    <div class="work">
+      <section id="project" class="work-row">
+        <h2>Projects</h2>
+        <div>
+          <p class="lead">Coming soon.</p>
+          <p><a class="text-link" href="https://github.com/OmkarKarekar">See my code on GitHub</a></p>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- Blog: posts are listed in posts.js -->
-    <div id="blog" class="min-h-[50vh]">
-      <div class="hero z-20">
-        <div class="p-10 max-w-4xl mx-auto text-center md:pt-12 flex flex-col items-center gap-6">
-          <div class="flex flex-col gap-2">
-            <p class="font-semibold text-6xl mt-5">BLOG</p>
-            <p
-              class="tracking-[0.5em] font-light flex justify-center items-center text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-orange-500">
-              EXPLORE NOW</p>
-            <p id="blog-empty" class="pt-5 text-gray-300 max-w-[950px]">First posts coming in the new year...</p>
-          </div>
-          <div id="blog-posts" class="grid md:grid-cols-2 gap-6 w-full"></div>
-          <div id="blog-profiles" class="flex flex-wrap justify-center gap-4"></div>
+      <!-- Posts are listed in posts.js -->
+      <section id="blog" class="work-row">
+        <h2>Blog</h2>
+        <div>
+          <p id="blog-empty" class="lead">First posts coming in the new year.</p>
+          <div id="blog-posts" class="posts"></div>
+          <div id="blog-profiles" class="actions"></div>
         </div>
-      </div>
+      </section>
     </div>
+  </main>
 
-    <!-- Footer -->
-    <div class="footer h-auto p-10 w-auto flex flex-col justify-center items-center gap-6">
-      <div class="social-media flex gap-x-10 justify-center items-center">
-        <a href="https://www.linkedin.com/in/omkarkarekar26/"><i class="text-3xl fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/OmkarKarekar"><i class="text-3xl fa-brands fa-github"></i></a>
-      </div>
-      <span>Created with ❤️ by Omkar Karekar</span>
+  <footer id="contact" class="contact">
+    <h2>Have a request?</h2>
+    <a class="contact-email" href="mailto:omkarkarekar62@gmail.com">omkarkarekar62@gmail.com</a>
+    <div class="contact-links">
+      <a class="text-link" href="https://www.linkedin.com/in/omkarkarekar26/">LinkedIn</a>
+      <a class="text-link" href="https://github.com/OmkarKarekar">GitHub</a>
+      <span>Created by Omkar Karekar</span>
     </div>
+  </footer>
 
-    <script src="script.js"></script>
-    <script src="posts.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
-    <!-- <script src="/stars.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> -->
+  <script src="posts.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 
 </html>

@@ -22,8 +22,8 @@ const profiles = {
 };
 
 const platforms = {
-  medium: { name: "Medium", icon: "fa-brands fa-medium" },
-  community: { name: "ServiceNow Community", icon: "fa-solid fa-users" },
+  medium: "Medium",
+  community: "ServiceNow Community",
 };
 
 function createElement(tag, className, text) {
@@ -33,25 +33,17 @@ function createElement(tag, className, text) {
   return element;
 }
 
-function createLink(url, className) {
-  const link = createElement("a", className);
+function createLink(url, className, text) {
+  const link = createElement("a", className, text);
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   return link;
 }
 
-function createPlatformLabel(platform, className) {
-  const label = createElement("span", className);
-  label.append(createElement("i", `${platform.icon} mr-2`), platform.name);
-  return label;
-}
-
 function createPostCard(post) {
-  const card = createLink(
-    post.url,
-    "flex flex-col gap-2 p-6 text-left border border-gray-700 rounded-xl hover:bg-[#ffffff14]"
-  );
+  const card = createLink(post.url, "post");
+  card.dataset.tilt = "";
   const date = new Date(post.date).toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
@@ -59,12 +51,14 @@ function createPostCard(post) {
     timeZone: "UTC",
   });
 
-  card.append(
-    createPlatformLabel(platforms[post.platform], "text-sm text-gray-300"),
-    createElement("h3", "text-xl font-semibold", post.title),
-    createElement("p", "text-gray-300", post.summary),
-    createElement("span", "mt-auto pt-2 text-sm text-gray-300", date)
+  const face = createElement("div", "tilt");
+  face.append(
+    createElement("span", "post-meta", platforms[post.platform]),
+    createElement("h3", "", post.title),
+    createElement("p", "", post.summary),
+    createElement("span", "post-meta", date)
   );
+  card.append(face);
   return card;
 }
 
@@ -76,10 +70,7 @@ if (posts.length > 0) {
 
 for (const [key, url] of Object.entries(profiles)) {
   if (!url) continue;
-  const link = createLink(
-    url,
-    "px-6 py-2 border border-gray-700 rounded-full hover:bg-[#ffffff14]"
-  );
-  link.append(createPlatformLabel(platforms[key], ""));
-  document.getElementById("blog-profiles").append(link);
+  document
+    .getElementById("blog-profiles")
+    .append(createLink(url, "button button-line", `Follow on ${platforms[key]}`));
 }

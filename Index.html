@@ -47,6 +47,7 @@
         <a href="#about" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">About</a>
         <a href="#experience" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Experience</a>
         <a href="#project" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Projects</a>
+        <a href="#blog" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Blog</a>
         <a href="mailto:omkarkarekar62@gmail.com" class="font-medium hover:bg-[#ffffff2f] rounded-xl px-6 py-2">Contact</a>
       </div>
       <button class="menu-button p-1 border-2 rounded-lg md:hidden" onclick="handleMenu()">
@@ -66,6 +67,7 @@
           <a href="#about" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">About</a>
           <a href="#experience" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Experience</a>
           <a href="#project" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Projects</a>
+          <a href="#blog" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Blog</a>
           <a href="mailto:omkarkarekar62@gmail.com" class="font-medium p-3 rounded-md hover:bg-[#ffffff14]">Contact</a>
         </div>
       </div>
@@ -233,6 +235,23 @@
       </div>
     </div>
 
+    <!-- Blog: posts are listed in posts.js -->
+    <div id="blog" class="min-h-[50vh]">
+      <div class="hero z-20">
+        <div class="p-10 max-w-4xl mx-auto text-center md:pt-12 flex flex-col items-center gap-6">
+          <div class="flex flex-col gap-2">
+            <p class="font-semibold text-6xl mt-5">BLOG</p>
+            <p
+              class="tracking-[0.5em] font-light flex justify-center items-center text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-orange-500">
+              EXPLORE NOW</p>
+            <p id="blog-empty" class="pt-5 text-gray-300 max-w-[950px]">First posts coming in the new year...</p>
+          </div>
+          <div id="blog-posts" class="grid md:grid-cols-2 gap-6 w-full"></div>
+          <div id="blog-profiles" class="flex flex-wrap justify-center gap-4"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
     <div class="footer h-auto p-10 w-auto flex flex-col justify-center items-center gap-6">
       <div class="social-media flex gap-x-10 justify-center items-center">
@@ -243,6 +262,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="posts.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
     <!-- <script src="/stars.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> -->

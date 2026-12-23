@@ -1,6 +1,8 @@
 // Hero scene: a marble run that acts out a service request. Each marble is a
 // request that rolls through approval and automation until it is resolved.
+// GSAP builds the run on load and turns it as the hero scrolls away.
 import * as THREE from "../vendor/three.min.js";
+import { gsap } from "../vendor/gsap.min.js";
 import { addKeyLight, createStage, reducedMotion } from "./stage.js";
 
 const ORANGE = 0xff4d12;
@@ -82,9 +84,12 @@ export function createMarbleRun(container, { labels, onResolved }) {
   const curve = createTrack();
   const length = curve.getLength();
   const run = new THREE.Group();
+  // GSAP turns the pivot; dragging and the idle sway turn the run inside it.
+  const pivot = new THREE.Group();
+  pivot.add(run);
   const marbles = [];
   let resolvedCount = 0;
-  let sinceLast = SECONDS_BETWEEN_REQUESTS - 0.6;
+  let sinceLast = SECONDS_BETWEEN_REQUESTS - 2;
 
   const white = new THREE.MeshPhysicalMaterial({
     color: 0xffffff, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12,
@@ -95,19 +100,23 @@ export function createMarbleRun(container, { labels, onResolved }) {
   });
   const marbleGeometry = new THREE.SphereGeometry(MARBLE_RADIUS, 40, 28);
 
-  run.add(createRail(curve, RAIL_GAP, chrome), createRail(curve, -RAIL_GAP, chrome));
+  const rails = [createRail(curve, RAIL_GAP, chrome), createRail(curve, -RAIL_GAP, chrome)];
+  run.add(...rails);
 
   // Ties hold the rails together; posts stand under every few of them.
   const tieGeometry = new THREE.CylinderGeometry(0.028, 0.028, RAIL_GAP * 2, 8);
-  const ties = Math.round(length / 0.42);
-  for (let i = 0; i <= ties; i++) {
-    const u = i / ties;
+  const tieCount = Math.round(length / 0.42);
+  const ties = [];
+  const posts = [];
+  for (let i = 0; i <= tieCount; i++) {
+    const u = i / tieCount;
     const point = curve.getPointAt(u);
     const tie = new THREE.Mesh(tieGeometry, chrome);
     tie.position.copy(point);
     tie.quaternion.setFromUnitVectors(UP, sideAt(curve, u));
     tie.castShadow = true;
     run.add(tie);
+    ties.push(tie);
 
     if (i % 5 === 2) {
       const height = point.y;
@@ -116,6 +125,7 @@ export function createMarbleRun(container, { labels, onResolved }) {
       post.castShadow = true;
       post.receiveShadow = true;
       run.add(post);
+      posts.push(post);
     }
   }
 
@@ -189,6 +199,9 @@ export function createMarbleRun(container, { labels, onResolved }) {
     if (!gate || marble.distance < gate.distance) return;
     marble.passed += 1;
     gate.glow = 1;
+    if (!reducedMotion.matches) {
+      gsap.fromTo(gate.ring.scale, { x: 1.3, y: 1.3, z: 1.3 }, { x: 1, y: 1, z: 1, duration: 0.9, ease: "elastic.out(1, 0.4)" });
+    }
     if (marble.passed === gates.length) onResolved((resolvedCount += 1));
   }
 
@@ -248,12 +261,12 @@ export function createMarbleRun(container, { labels, onResolved }) {
     },
   });
   const { scene, camera, canvas } = stage;
-  scene.add(run, floor);
+  scene.add(pivot, floor);
   addKeyLight(scene, [-5, 10, 5], 6.5, 1.9);
 
   const projected = new THREE.Vector3();
   function placeLabels() {
-    run.updateMatrixWorld();
+    pivot.updateMatrixWorld();
     for (const { ring, label } of gates) {
       ring.getWorldPosition(projected);
       projected.y += 0.68;
@@ -283,6 +296,37 @@ export function createMarbleRun(container, { labels, onResolved }) {
     if (event.pointerType !== "mouse") return;
     leanTarget.set(event.clientX / innerWidth - 0.5, event.clientY / innerHeight - 0.5);
   });
+
+  function build() {
+    const drawn = { part: 0 };
+    const draw = () => {
+      for (const { geometry } of rails) {
+        geometry.setDrawRange(0, Math.floor((geometry.index.count * drawn.part) / 6) * 6);
+      }
+    };
+    draw();
+    gsap.timeline({ defaults: { ease: "back.out(1.6)" } })
+      .from(base.scale, { x: 0, z: 0, duration: 0.8, ease: "expo.out" })
+      .from(posts.map((post) => post.scale), { y: 0, duration: 0.6, stagger: 0.05 }, 0.25)
+      .from(posts.map((post) => post.position), { y: 0, duration: 0.6, stagger: 0.05 }, 0.25)
+      .to(drawn, { part: 1, duration: 1.4, ease: "power2.inOut", onUpdate: draw }, 0.5)
+      .from(ties.map((tie) => tie.scale), { x: 0, y: 0, z: 0, duration: 0.3, stagger: 1.1 / ties.length }, 0.7)
+      .from(gates.map((gate) => gate.ring.scale), { x: 0, y: 0, z: 0, duration: 0.6, stagger: 0.18 }, 0.9)
+      .from(gates.map((gate) => gate.label), { opacity: 0, duration: 0.3, stagger: 0.18, ease: "none" }, 1.1);
+    gsap.fromTo(pivot.rotation, { y: -1.6 }, { y: 0, duration: 2.2, ease: "power3.out" });
+
+    // Leaving the hero turns the run and tips it towards the visitor.
+    const scroll = new THREE.Group();
+    pivot.add(scroll);
+    scroll.add(run);
+    gsap.to(scroll.rotation, {
+      y: 1.5,
+      x: 0.22,
+      ease: "none",
+      scrollTrigger: { trigger: container, start: "center center", end: "bottom top", scrub: 0.6 },
+    });
+  }
+  if (!reducedMotion.matches) build();
 
   return { sendRequest };
 }

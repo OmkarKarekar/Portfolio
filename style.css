@@ -12,6 +12,7 @@
   --muted: #4d5175;
   --rule: #d9dbea;
   --gutter: max(5vw, 20px);
+  --slide: 34px;
   --display: "Funnel Display", "Segoe UI", system-ui, sans-serif;
   --text: "Funnel Sans", "Segoe UI", system-ui, sans-serif;
 }
@@ -24,6 +25,11 @@ body {
   background: #fff;
   color: var(--ink);
   font: 400 17px/1.6 var(--text);
+  overflow-x: clip;
+}
+
+/* Items that slide in from the side must not widen the page. */
+main {
   overflow-x: clip;
 }
 
@@ -46,6 +52,18 @@ h1 {
   font-size: clamp(52px, 7.4vw, 112px);
   line-height: 0.94;
   letter-spacing: -0.035em;
+}
+
+/* The name slides up from behind the edge of its own line. */
+h1 b {
+  display: inline-block;
+  padding-bottom: 0.06em;
+  font-weight: inherit;
+  overflow: clip;
+}
+
+h1 span {
+  display: block;
 }
 
 h2 {
@@ -95,15 +113,15 @@ h3 {
   padding: 0 26px;
   border-radius: 999px;
   font-weight: 600;
-  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+  transition: translate 0.2s, background-color 0.2s, color 0.2s;
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  translate: 0 -2px;
 }
 
 .button:active {
-  transform: translateY(1px);
+  translate: 0 1px;
 }
 
 .button-solid {
@@ -302,23 +320,19 @@ h3 {
 
 .tilt {
   height: 100%;
-  transform: rotateX(calc(var(--tilt-x, 0) * 12deg)) rotateY(calc(var(--tilt-y, 0) * 12deg));
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-/* The orange slab behind the photo slides as the photo leans. */
+/* The orange slab sits behind the photo and slides out on scroll. */
 .portrait .tilt {
   position: relative;
-  transform-style: preserve-3d;
 }
 
-.portrait .tilt::before {
-  content: "";
+.slab {
   position: absolute;
   inset: 0;
   border-radius: 28px;
   background: var(--orange);
-  transform: translate3d(-28px, 28px, -30px);
+  transform: translate(calc(-1 * var(--slide)), var(--slide));
 }
 
 .portrait img {
@@ -417,15 +431,62 @@ h3 {
   margin-top: 14px;
 }
 
+/* A request rolls down this track: --rolled is how far it has come. */
+.job-work {
+  --rolled: 0px;
+  position: relative;
+  align-self: start;
+  padding-left: 60px;
+}
+
+.job-work::before,
+.job-work::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 13px;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.job-work::after {
+  height: var(--rolled);
+  background: var(--orange);
+}
+
+.job-marble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(transparent 38%, #fff 38% 62%, transparent 62%) var(--orange);
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.job-work li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.job-work li.is-done strong {
+  color: var(--cobalt);
+}
+
 .job-work li {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: 4px 24px;
   padding-block: 20px;
   border-top: 1px solid var(--rule);
 }
 
 .job-work strong {
+  transition: color 0.3s;
   font: 600 20px/1.35 var(--display);
 }
 
@@ -521,6 +582,10 @@ h3 {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --slide: 20px;
+  }
+
   .hero,
   .about,
   .skills,

@@ -1,6 +1,7 @@
 // Skills scene: a small keyboard with one key per skill. The keys and the
 // skill buttons on the page drive each other.
 import * as THREE from "../vendor/three.min.js";
+import { gsap } from "../vendor/gsap.min.js";
 import { addKeyLight, createStage, reducedMotion } from "./stage.js";
 
 const KEY = 1;
@@ -74,7 +75,7 @@ export function createKeyboard(container, { skills, onSelect }) {
     const row = skill.wide ? rows - 1 : Math.floor(index / COLUMNS);
     cap.position.set((column - 1) * pitch, 0, (row - (rows - 1) / 2) * pitch);
     board.add(cap);
-    return { id: skill.id, cap, height: 0.42, pressedFor: 0 };
+    return { id: skill.id, cap, height: 0.42, pressedFor: 0, drop: 0 };
   });
 
   function onFrame(dt) {
@@ -87,12 +88,28 @@ export function createKeyboard(container, { skills, onSelect }) {
       else if (key === hovered) height += 0.08;
       const ease = reducedMotion.matches ? 1 : 1 - Math.exp(-dt * 18);
       key.height += (height - key.height) * ease;
-      key.cap.position.y = key.height;
+      key.cap.position.y = key.height + key.drop;
     }
     const moving = !reducedMotion.matches;
-    board.rotation.y = -0.42 + (moving ? Math.sin(time * 0.5) * 0.06 + lean.x * 0.25 : 0);
+    board.rotation.y = -0.42 + entrance.turn + (moving ? Math.sin(time * 0.5) * 0.06 + lean.x * 0.25 : 0);
     board.rotation.x = moving ? lean.y * 0.12 : 0;
     if (moving) lean.lerp(leanTarget, Math.min(dt * 5, 1));
+  }
+
+  // The board swings in and the keys drop into place when the section arrives.
+  const entrance = { turn: 0 };
+  if (!reducedMotion.matches) {
+    for (const key of keys) key.cap.visible = false;
+    gsap.timeline({ scrollTrigger: { trigger: container, start: "top 65%", once: true } })
+      .from(board.scale, { x: 0.6, y: 0.6, z: 0.6, duration: 0.9, ease: "back.out(1.6)" })
+      .from(entrance, { turn: -1.5, duration: 1.4, ease: "power3.out" }, 0)
+      .fromTo(keys, { drop: 5 }, {
+        drop: 0,
+        duration: 0.85,
+        ease: "bounce.out",
+        immediateRender: false,
+        stagger: { each: 0.08, onStart() { this.targets()[0].cap.visible = true; } },
+      }, 0.3);
   }
 
   const lean = new THREE.Vector2();

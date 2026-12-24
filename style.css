@@ -406,6 +406,10 @@ h3 {
   margin-top: clamp(40px, 5vw, 72px);
 }
 
+.job + .job {
+  margin-top: clamp(64px, 8vw, 112px);
+}
+
 .job-summary {
   display: grid;
   align-content: start;

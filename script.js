@@ -38,7 +38,6 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
   reveal(".portrait", { rotationY: -50, x: -60, transformPerspective: 1100, duration: 1.4 }, ".about");
   reveal(".about-text p", { x: 48, stagger: 0.1 }, ".about-text");
   reveal(".skill-list button", { scale: 0.5, stagger: 0.04, ease: "back.out(2)", duration: 0.6 }, ".skill-list");
-  reveal(".job-work li > *", { x: 48, stagger: 0.05 }, ".job-work");
   reveal(".contact-email", { yPercent: 40 });
 
   // The orange slab slides out from behind the photo while scrolling past.
@@ -47,22 +46,24 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     scrollTrigger: { trigger: ".portrait", start: "top 80%", end: "bottom 60%", scrub: 0.6 },
   });
 
-  // The request keeps rolling down the list of work and lights each row.
-  const list = document.querySelector(".job-work");
-  const marble = list.querySelector(".job-marble");
-  const rows = [...list.querySelectorAll("li")];
-  const travel = () => list.offsetHeight - marble.offsetHeight;
-  gsap.to(marble, {
-    y: travel,
-    rotation: () => (travel() / (Math.PI * marble.offsetWidth)) * 360,
-    ease: "none",
-    scrollTrigger: { trigger: list, start: "top 60%", end: "bottom 60%", scrub: 0.5, invalidateOnRefresh: true },
-    onUpdate() {
-      const y = Number(gsap.getProperty(marble, "y")) + marble.offsetHeight;
-      list.style.setProperty("--rolled", `${y}px`);
-      for (const row of rows) row.classList.toggle("is-done", y > row.offsetTop + 24);
-    },
-  });
+  // In each job a request rolls down the list of work and lights each row.
+  for (const list of document.querySelectorAll(".job-work")) {
+    reveal(list.querySelectorAll("li"), { x: 48, stagger: 0.07 }, list);
+    const marble = list.querySelector(".job-marble");
+    const rows = [...list.querySelectorAll("li")];
+    const travel = () => list.offsetHeight - marble.offsetHeight;
+    gsap.to(marble, {
+      y: travel,
+      rotation: () => (travel() / (Math.PI * marble.offsetWidth)) * 360,
+      ease: "none",
+      scrollTrigger: { trigger: list, start: "top 60%", end: "bottom 60%", scrub: 0.5, invalidateOnRefresh: true },
+      onUpdate() {
+        const y = Number(gsap.getProperty(marble, "y")) + marble.offsetHeight;
+        list.style.setProperty("--rolled", `${y}px`);
+        for (const row of rows) row.classList.toggle("is-done", y > row.offsetTop + 24);
+      },
+    });
+  }
 });
 
 // Elements marked data-tilt lean towards the mouse.
